@@ -1,0 +1,16 @@
+{
+  "name": "MoodGlow – Music Reactive Light",
+  "short_name": "MoodGlow",
+  "description": "Turn your own music into a full-screen reactive ambient light show.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09070d",
+  "theme_color": "#09070d",
+  "icons": [
+    {"src":"./icon-180.png","sizes":"180x180","type":"image/png"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
