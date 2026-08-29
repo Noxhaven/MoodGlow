@@ -63,10 +63,18 @@ If GitHub asks about replacing the starter README, that is fine.
 2. Tap **Choose music**.
 3. Pick an audio file from Files or iCloud Drive.
 4. Choose Romantic, Velvet, Aurora, Candle, Dream, or Deep.
-5. Adjust Brightness, Reaction and Smoothness.
-6. Tap **Start MoodGlow**.
-7. Tap the top-right circle button to hide the controls.
-8. Aim the phone at a pale wall or ceiling for softer reflected light.
+5. Set Brightness to 100% and adjust Colour speed, Reaction and Smoothness.
+6. Turn up your iPhone's own screen brightness in Control Centre.
+7. Tap **Start MoodGlow**. The controls hide automatically for full-screen room light.
+8. Tap **Show controls** whenever you want to change the colours or speed.
+9. Aim the phone at a pale wall or ceiling for softer reflected light.
+
+## Update an existing MoodGlow installation
+1. Download the new `moodglow_pwa.zip` and unzip it in Files.
+2. Open your existing `moodglow` repository on `github.com` in Safari.
+3. Choose **Add file** → **Upload files** and select the updated project files.
+4. Commit the changes to `main` and wait for GitHub Pages to refresh.
+5. Close MoodGlow completely, then reopen it once or twice to load the new offline cache.
 
 ## Troubleshooting
 ### GitHub Pages gives 404

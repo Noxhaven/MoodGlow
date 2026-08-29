@@ -1,7 +1,7 @@
 {
-  "name": "MoodGlow – Music Reactive Light",
+  "name": "MoodGlow – Ambient Lava Light",
   "short_name": "MoodGlow",
-  "description": "Turn your own music into a full-screen reactive ambient light show.",
+  "description": "A full-screen flowing lava light with optional music reaction.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -18,22 +18,23 @@
 
   <main id="app">
     <header class="topbar">
-      <div><div class="eyebrow">MUSIC • LIGHT • OFFLINE</div><h1>MoodGlow</h1></div>
+      <div><div class="eyebrow">AMBIENT • MUSIC • OFFLINE</div><h1>MoodGlow</h1></div>
       <button id="hideUiBtn" class="iconButton" type="button" aria-label="Hide controls">◐</button>
     </header>
 
     <section class="panel intro">
-      <h2>Turn your music into room light.</h2>
-      <p>Choose a song from Files or iCloud Drive. MoodGlow analyses it locally on your iPhone and makes the screen react to the music.</p>
-      <label class="primaryButton">Choose music<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg" hidden /></label>
-      <div id="trackInfo" class="trackInfo">No song selected</div>
-      <audio id="audio" controls playsinline preload="metadata"></audio>
+      <h2>A flowing light — music optional.</h2>
+      <p>Tap Start for a bright, liquid lava-lamp glow. Add a song only when you want the colours to react to it.</p>
+      <label class="primaryButton">Choose music (optional)<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg" hidden /></label>
+      <div id="trackInfo" class="trackInfo">No song selected • Ambient lava ready</div>
+      <audio id="audio" class="hidden" controls playsinline preload="metadata"></audio>
     </section>
 
     <section class="panel">
       <div class="eyebrow">LIGHT STYLE</div><h2>Mode</h2>
       <div class="modeGrid" role="radiogroup" aria-label="Light mode">
-        <button class="mode active" data-mode="romantic" type="button"><span class="modeOrb romanticOrb"></span><strong>Romantic</strong><small>Red • rose • gold</small></button>
+        <button class="mode active" data-mode="lava" type="button"><span class="modeOrb lavaOrb"></span><strong>Lava</strong><small>Liquid • flowing • bright</small></button>
+        <button class="mode" data-mode="romantic" type="button"><span class="modeOrb romanticOrb"></span><strong>Romantic</strong><small>Red • rose • gold</small></button>
         <button class="mode" data-mode="velvet" type="button"><span class="modeOrb velvetOrb"></span><strong>Velvet</strong><small>Wine • purple • pink</small></button>
         <button class="mode" data-mode="aurora" type="button"><span class="modeOrb auroraOrb"></span><strong>Aurora</strong><small>Blue • violet • teal</small></button>
         <button class="mode" data-mode="candle" type="button"><span class="modeOrb candleOrb"></span><strong>Candle</strong><small>Warm • soft • flicker</small></button>
@@ -43,22 +44,23 @@
     </section>
 
     <section class="panel controlsPanel">
-      <div class="sliderRow"><div class="sliderLabel"><span>Brightness</span><strong id="brightnessValue">82%</strong></div><input id="brightness" type="range" min="15" max="100" value="82" /></div>
-      <div class="sliderRow"><div class="sliderLabel"><span>Reaction</span><strong id="sensitivityValue">70%</strong></div><input id="sensitivity" type="range" min="20" max="100" value="70" /></div>
+      <div class="sliderRow"><div class="sliderLabel"><span>Brightness</span><strong id="brightnessValue">100%</strong></div><input id="brightness" type="range" min="15" max="100" value="100" /></div>
+      <div class="sliderRow"><div class="sliderLabel"><span>Flow speed</span><strong id="colourSpeedValue">76%</strong></div><input id="colourSpeed" type="range" min="15" max="100" value="76" /></div>
+      <div class="sliderRow"><div class="sliderLabel"><span>Music reaction</span><strong id="sensitivityValue">70%</strong></div><input id="sensitivity" type="range" min="20" max="100" value="70" /></div>
       <div class="sliderRow"><div class="sliderLabel"><span>Smoothness</span><strong id="smoothnessValue">72%</strong></div><input id="smoothness" type="range" min="10" max="95" value="72" /></div>
       <div class="toggles">
-        <label class="toggleLine"><span><strong>Beat pulse</strong><small>Brightness swells with bass hits</small></span><input id="beatPulse" type="checkbox" checked /></label>
+        <label class="toggleLine"><span><strong>Music beat pulse</strong><small>Used only when a song is selected</small></span><input id="beatPulse" type="checkbox" checked /></label>
         <label class="toggleLine"><span><strong>Keep screen awake</strong><small>Uses Screen Wake Lock when available</small></span><input id="wakeLockToggle" type="checkbox" checked /></label>
       </div>
     </section>
 
     <section class="panel startPanel">
-      <button id="startBtn" class="startButton" type="button" disabled>Start MoodGlow</button>
+      <button id="startBtn" class="startButton" type="button">Start MoodGlow</button>
       <button id="stopBtn" class="secondaryButton" type="button" disabled>Stop</button>
-      <p id="status" class="status">Choose a music file first.</p>
+      <p id="status" class="status">Ready — no music needed.</p>
     </section>
 
-    <section class="tip"><strong>Dark room tip</strong><span>Prop the phone facing a pale wall or ceiling. Reflected light looks softer than staring directly at the display.</span></section>
+    <section class="tip"><strong>Dark room tip</strong><span>Turn up your iPhone's screen brightness and point the phone at a pale wall or ceiling for a stronger, softer room glow.</span></section>
   </main>
 
   <button id="showUiBtn" class="showUiButton hidden" type="button" aria-label="Show controls">Show controls</button>
