@@ -62,7 +62,7 @@ If GitHub asks about replacing the starter README, that is fine.
 1. Open MoodGlow from your Home Screen.
 2. Tap **Choose music**.
 3. Pick an audio file from Files or iCloud Drive.
-4. Choose Romantic, Velvet, Aurora, Candle, Dream, or Deep.
+4. Choose Lava, Romantic, Velvet, Aurora, Candle, Dream, or Deep.
 5. Set Brightness to 100% and adjust Colour speed, Reaction and Smoothness.
 6. Turn up your iPhone's own screen brightness in Control Centre.
 7. Tap **Start MoodGlow**. The controls hide automatically for full-screen room light.
