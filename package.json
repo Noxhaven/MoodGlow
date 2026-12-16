@@ -2,6 +2,6 @@
   "name": "moodglow",
   "private": true,
   "scripts": {
-    "test": "node scripts/check-modes.mjs"
+    "test": "node scripts/check-modes.mjs && node scripts/check-pages.mjs"
   }
 }
