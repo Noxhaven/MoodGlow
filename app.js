@@ -1,4 +1,5 @@
 (() => {
+  const { SETTINGS_VERSION, readSlider, readMode, resolveStoredMode, isPlayableAudio } = MoodGlowSettings;
   const canvas = document.getElementById('visualizer');
   const ctx = canvas.getContext('2d', { alpha: false });
   const audio = document.getElementById('audio');
@@ -40,10 +41,13 @@
     { x:.52, y:.38, ax:.17, ay:.28, radius:.34, sx:1.18, sy:.82, rateX:.82, rateY:.38, offset:2.4, colour:4.4 }
   ];
 
-  const isAmbientLavaUpdate = localStorage.getItem('moodglow-settings-version') !== '3';
-  let mode = isAmbientLavaUpdate ? 'lava' : (localStorage.getItem('moodglow-mode') || 'lava');
-  if (!palettes[mode]) mode = 'lava';
-  if (isAmbientLavaUpdate) localStorage.setItem('moodglow-mode', 'lava');
+  let mode = resolveStoredMode(
+    localStorage.getItem('moodglow-settings-version'),
+    localStorage.getItem('moodglow-mode'),
+    Object.keys(palettes)
+  );
+  localStorage.setItem('moodglow-mode', mode);
+  localStorage.setItem('moodglow-settings-version', SETTINGS_VERSION);
 
   let fileUrl = null;
   let audioCtx = null;
@@ -244,7 +248,9 @@
     document.querySelectorAll('.mode').forEach(button => {
       button.classList.toggle('active', button.dataset.mode === mode);
       button.addEventListener('click', () => {
-        mode = button.dataset.mode;
+        const next = readMode(button.dataset.mode, Object.keys(palettes), '');
+        if (!next) return;
+        mode = next;
         localStorage.setItem('moodglow-mode', mode);
         document.querySelectorAll('.mode').forEach(item => item.classList.toggle('active', item === button));
       });
@@ -263,17 +269,15 @@
     localStorage.setItem('moodglow-smoothness', smoothness.value);
   }
 
-  function restoreSettings() {
-    if (localStorage.getItem('moodglow-settings-version') !== '3') {
-      if (!localStorage.getItem('moodglow-brightness')) localStorage.setItem('moodglow-brightness', '100');
-      if (!localStorage.getItem('moodglow-colour-speed')) localStorage.setItem('moodglow-colour-speed', '76');
-      localStorage.setItem('moodglow-settings-version', '3');
-    }
+  function storedSlider(element, key) {
+    return String(readSlider(localStorage.getItem(key), element.defaultValue, element.min, element.max));
+  }
 
-    brightness.value = localStorage.getItem('moodglow-brightness') || '100';
-    colourSpeed.value = localStorage.getItem('moodglow-colour-speed') || '76';
-    sensitivity.value = localStorage.getItem('moodglow-sensitivity') || '70';
-    smoothness.value = localStorage.getItem('moodglow-smoothness') || '72';
+  function restoreSettings() {
+    brightness.value = storedSlider(brightness, 'moodglow-brightness');
+    colourSpeed.value = storedSlider(colourSpeed, 'moodglow-colour-speed');
+    sensitivity.value = storedSlider(sensitivity, 'moodglow-sensitivity');
+    smoothness.value = storedSlider(smoothness, 'moodglow-smoothness');
     beatPulse.checked = localStorage.getItem('moodglow-beat') !== 'false';
     wakeLockToggle.checked = localStorage.getItem('moodglow-wake') !== 'false';
     updateSliders();
@@ -359,6 +363,11 @@
   fileInput.addEventListener('change', () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    if (!isPlayableAudio(file, fileInput.accept)) {
+      fileInput.value = '';
+      status.textContent = 'Choose an audio file.';
+      return;
+    }
     audio.pause();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     fileUrl = URL.createObjectURL(file);
